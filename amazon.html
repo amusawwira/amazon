@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="amaz.css">
+
+    <style>
+        /* 1. NEW CSS FOR CART SIDEBAR */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px; /* Hidden by default */
+            width: 350px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0; /* Show cart */
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .close-cart { cursor: pointer; }
+
+        /* Style for items inside the cart */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .cart-item-info h4 { margin: 0; font-size: 0.9rem; }
+        
+        .remove-btn {
+            color: #c00;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav-logo border"><div class="logo"></div></div>
+
+        <div class="nav-addres border">
+            <p class="add-first">Deliver to</p>
+            <div class="add-icon">
+                <i class="fa-solid fa-location-dot"></i>
+                <p class="add-second">India</p>
+            </div>
+        </div>
+
+        <div class="nav-search">
+            <select class="search-select"><option>All</option></select>
+            <input placeholder="Search Amazon" class="search-input">
+            <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        </div>
+
+        <div class="nav-singin border">
+            <p><span>Hello, signin</span></p>
+            <p class="nav-second">Account & List</p>
+        </div>
+
+        <div class="nav-return border">
+            <p><span>Returns</span></p>
+            <p class="nav-second">& Orders</p>
+        </div>
+
+        <div class="nav-cart border" onclick="toggleCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart <span id="cart-count">0</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-all"><i class="fa-solid fa-bars"></i> All</div>
+        <div class="panel-ops">
+            <p>Today's Deal</p><p>Customer Service</p><p>Register</p><p>Gift Cards</p><p>Sell</p>
+        </div>
+        <div class="panel-deals">Shop deals in Electronics</div>
+    </div>
+</header>
+
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <span>Shopping Cart</span>
+        <span class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></span>
+    </div>
+    <div id="cart-items-container">
+        <p style="font-size: 0.9rem;">Your cart is empty</p>
+    </div>
+</div>
+
+
+<div class="hero-section">
+    <div class="hero-msg">
+        <p>You are on Amazon India for millions of fast delivery products. <a href="#">Click here to go to amazon</a></p>
+    </div>
+</div>
+
+
+<div class="shop-section">
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Health & Personal Care</h2>
+            <div class="box-img" style="background-image:url('box1_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+ <div class="box">
+        <div class="box-content">
+            <h2>Furniture</h2>
+            <a href="furniture.html" target="_blank">
+                <div class="box-img" style="background-image:url('box2_image.jpg'); cursor: pointer;"></div>
+            </a>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Electronics</h2>
+            <div class="box-img" style="background-image:url('box3_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Smart Phone</h2>
+            <div class="box-img" style="background-image:url('box4_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Makeup Items</h2>
+            <div class="box-img" style="background-image:url('box5_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Pet Items</h2>
+            <div class="box-img" style="background-image:url('box6_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>New Arrival Toys</h2>
+            <div class="box-img" style="background-image:url('box7_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-content">
+            <h2>Smart Phone</h2>
+            <div class="box-img" style="background-image:url('box4_image.jpg');"></div>
+            <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    // Array to store items
+    let cart = [];
+
+    // Function to Toggle Cart Sidebar
+    function toggleCart() {
+        document.getElementById('cart-sidebar').classList.toggle('active');
+    }
+
+    // Function to Add Item
+    function addToCart(button) {
+        // 1. Find the box details relative to the clicked button
+        let boxContent = button.parentElement;
+        let title = boxContent.querySelector('h2').innerText;
+        
+        // Get the raw background-image style
+        let imgStyle = boxContent.querySelector('.box-img').style.backgroundImage;
+
+        // 2. Add to cart array
+        cart.push({ title: title, image: imgStyle });
+
+        // 3. Update Count
+        document.getElementById("cart-count").innerText = cart.length;
+
+        // 4. Update the Cart UI
+        renderCart();
+        
+        // 5. Open the cart automatically
+        document.getElementById('cart-sidebar').classList.add('active');
+    }
+
+    // Function to Render Items in the Sidebar
+    function renderCart() {
+        let container = document.getElementById('cart-items-container');
+        container.innerHTML = ''; // Clear current HTML
+
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="font-size: 0.9rem;">Your cart is empty</p>';
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            // FIXED LINE BELOW: Used single quotes '' for the style attribute
+            let itemHTML = `
+                <div class="cart-item">
+                    <div class="cart-item-img" style='background-image: ${item.image};'></div>
+                    <div class="cart-item-info">
+                        <h4>${item.title}</h4>
+                        <div class="remove-btn" onclick="removeItem(${index})">Remove</div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += itemHTML;
+        });
+    }
+
+    // Function to Remove Item
+    function removeItem(index) {
+        cart.splice(index, 1); // Remove from array
+        document.getElementById("cart-count").innerText = cart.length; // Update count
+        renderCart(); // Re-render
+    }
+</script>
+
+</body>
+</html>
